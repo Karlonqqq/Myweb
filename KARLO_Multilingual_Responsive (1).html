@@ -1,124 +1,131 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KARLO Scripts | محمود أبو قاعود</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg1:#000; --bg2:#1a0000; --accent:#f43f5e; --muted:#bfbfc4; --panel:rgba(255,255,255,0.05);
-    }
-    *{box-sizing:border-box; margin:0; padding:0; font-family:"Cairo",sans-serif}
-    body{background:linear-gradient(145deg,var(--bg1),var(--bg2)); color:#fff; overflow-x:hidden}
-    a{text-decoration:none}
-    /* Header */
-    header{position:sticky; top:0; z-index:50; backdrop-filter:blur(10px);
-      background:var(--panel); border-bottom:1px solid rgba(255,255,255,0.1);
-      display:flex; align-items:center; justify-content:space-between; padding:14px 22px}
-    .brand{font-weight:800; color:#fff; letter-spacing:.4px}
-    nav a{color:#ddd; margin-inline-start:18px; font-weight:600; transition:.25s}
-    nav a:hover{color:var(--accent)}
-    /* Sections */
-    section{padding:44px 20px}
-    .container{max-width:1100px; margin:0 auto}
-    /* Hero */
-    .hero{display:grid; grid-template-columns:1.1fr; gap:18px; align-items:center}
-    .hero-text{animation:fadeIn .9s ease both}
-    .hero h2{font-size:34px; line-height:1.25}
-    .hero p{margin-top:10px; color:var(--muted)}
-    .cta{margin-top:16px; display:flex; gap:10px; flex-wrap:wrap}
-    .btn{padding:12px 18px; border-radius:12px; font-weight:800; cursor:pointer; transition:.25s; border:0}
-    .btn-primary{background:var(--accent); color:#fff; box-shadow:0 10px 24px rgba(244,63,94,.35)}
-    .btn-primary:hover{transform:translateY(-2px)}
-    /* Work */
-    h2.section-title{color:var(--accent); text-align:center; margin-bottom:18px; font-size:28px}
-    .work-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
-    .card{background:var(--panel); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,.25); transition:.25s}
-    .card:hover{transform:translateY(-4px)}
-    .icon{font-size:42px; margin-bottom:8px; color:var(--accent)}
-    .card h3{margin:6px 0 8px}
-    .card p{color:var(--muted); min-height:46px}
-    .card a{display:inline-block; margin-top:10px; color:var(--accent); font-weight:800; cursor:pointer}
-    .card a:hover{text-decoration:underline}
-    /* Contact */
-    .contact p{color:var(--muted); margin:6px 0; text-align:center}
-    .contact a{color:var(--accent); font-weight:800}
-    /* Footer */
-    footer{padding:20px 10px; text-align:center; color:#c9c9cc; border-top:1px solid rgba(255,255,255,.08); background:var(--panel)}
-    footer span{color:var(--accent); font-weight:800}
-    /* Popup */
-    .popup-overlay{position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; place-items:center; z-index:99}
-    .popup{background:#190002; padding:28px 34px; border-radius:16px; text-align:center; box-shadow:0 0 30px rgba(244,63,94,.6)}
-    .popup h3{color:var(--accent); margin-bottom:8px; font-size:24px}
-    .popup p{color:#ddd; margin-bottom:12px}
-    .popup button{background:var(--accent); color:#fff; border:0; padding:10px 16px; border-radius:10px; font-weight:800; cursor:pointer}
-    /* Language Gate */
-    .lang-gate{position:fixed; inset:0; z-index:100; background:radial-gradient(1000px 600px at 20% 10%, #2a0000, #000); display:grid; place-items:center}
-    .lang-box{width:min(92%,760px); background:var(--panel); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:22px; box-shadow:0 10px 40px rgba(0,0,0,.45); animation:fadeIn .6s ease}
-    .lang-title{font-size:22px; margin-bottom:12px; text-align:center}
-    .lang-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px}
-    .lang-btn{padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:#120204; color:#fff; cursor:pointer; font-weight:800; transition:.2s; width:100%}
-    .lang-btn:hover{border-color:var(--accent); transform:translateY(-2px)}
-    .lang-caption{margin-top:10px; color:var(--muted); text-align:center; font-size:13px}
-    /* Responsive */
-    @media (min-width:900px){
-      .hero{grid-template-columns:1.1fr .9fr}
-      .hero-extra{display:block}
-    }
-    @media (max-width:520px){
-      header{padding:12px 14px}
-      .btn{width:100%; text-align:center}
-      .lang-grid{grid-template-columns:1fr 1fr}
-    }
-    @keyframes fadeIn{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:translateY(0)}}
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KARLO Scripts | محمود أبو قاعود</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0000; --panel:#14090b; --panel2:#1a0d10; --border:rgba(255,255,255,.08);
+    --accent:#f1475a; --accent-2:#ff5e6d; --text:#ffffff; --muted:#cfcfd3;
+    --glow: 0 0 0 rgba(241,71,90,0.0), 0 15px 40px rgba(241,71,90,.25);
+  }
+  *{box-sizing:border-box;font-family:"Cairo",sans-serif}
+  html,body{height:100%}
+  body{margin:0;background:radial-gradient(1200px 700px at 85% -200px,#24050a,transparent) , linear-gradient(180deg,#090205,#0b0000);
+       color:var(--text); overflow-x:hidden}
+  a{text-decoration:none}
+  /* header */
+  .wrap{max-width:1150px;margin:0 auto;padding:0 16px}
+  header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.35);
+         backdrop-filter: blur(8px); border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 8px}
+  .brand{font-weight:800;letter-spacing:.4px}
+  .nav a{color:#ddd;margin-inline-start:18px;font-weight:700;transition:.2s}
+  .nav a:hover{color:var(--accent)}
+  /* hero */
+  .hero{margin-top:18px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+        border:1px solid var(--border); border-radius:16px; padding:26px 20px;
+        box-shadow: var(--glow); animation:fadeUp .6s ease both}
+  .hero h1{font-size:34px;margin:0 0 6px}
+  .hero p{color:var(--muted);margin:0 0 14px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{background:var(--accent); color:#fff; font-weight:800; border:0; padding:12px 18px;
+       border-radius:14px; cursor:pointer; transition:.25s; box-shadow:0 10px 28px rgba(241,71,90,.30)}
+  .btn:hover{transform:translateY(-2px); background:var(--accent-2)}
+  /* sections */
+  section{padding:36px 0}
+  h2.section-title{color:var(--accent); text-align:center; font-size:28px; margin:0 0 18px}
+  /* work cards */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--panel2); border:1px solid var(--border); border-radius:16px; padding:18px;
+        box-shadow: var(--glow); transition:.25s}
+  .card:hover{transform:translateY(-4px)}
+  .icon{font-size:44px; color:var(--accent); margin-bottom:8px}
+  .card h3{margin:6px 0 6px}
+  .card p{margin:0; color:var(--muted); min-height:46px}
+  .card a{display:inline-block;margin-top:10px; color:var(--accent); font-weight:800; cursor:pointer}
+  .card a:hover{text-decoration:underline}
+  /* contact */
+  .contact p{color:var(--muted); text-align:center; margin:6px 0}
+  .contact a{color:var(--accent); font-weight:800}
+  footer{border-top:1px solid var(--border); background:#0e0507; color:#c9c9cd; text-align:center; padding:18px}
+  footer span{color:var(--accent); font-weight:800}
+  /* popup */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:60}
+  .popup{background:#160306;border:1px solid var(--border);border-radius:16px;padding:26px 30px;
+         text-align:center;box-shadow:0 0 38px rgba(241,71,90,.55); animation:fadeUp .35s ease both}
+  .popup h3{margin:0 0 6px;color:var(--accent);font-size:24px}
+  .popup p{color:#ddd;margin:0 0 12px}
+  .popup .btn{background:var(--accent);}
+  /* language gate */
+  .lang-gate{position:fixed;inset:0;background:radial-gradient(1000px 600px at 20% 10%, #2a0000, #000);
+             display:grid;place-items:center;z-index:100}
+  .lang-box{width:min(95%,760px);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+            border:1px solid var(--border);border-radius:18px;padding:22px; box-shadow:0 10px 40px rgba(0,0,0,.45); animation:fadeUp .45s ease both}
+  .lang-title{text-align:center;font-weight:800;margin:0 0 10px}
+  .lang-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .lang-btn{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:#120204;color:#fff;
+            font-weight:800;cursor:pointer;transition:.2s}
+  .lang-btn:hover{border-color:var(--accent); transform:translateY(-2px)}
+  .lang-cap{color:#c9c9cd; text-align:center; font-size:13px; margin-top:8px}
+  /* responsive */
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){
+    .grid{grid-template-columns:1fr}
+    .hero h1{font-size:28px}
+    .lang-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  /* animation */
+  @keyframes fadeUp { from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:translateY(0)} }
+</style>
 </head>
 <body>
-  <!-- Language Gate (always shows on every visit) -->
-  <div id="langGate" class="lang-gate">
+  <!-- Language Gate (shows on every visit) -->
+  <div class="lang-gate" id="langGate">
     <div class="lang-box">
-      <div class="lang-title" data-i18n="lang_title">اختر لغتك</div>
+      <div class="lang-title" data-i18n="lang_title">🌐 اختر لغتك</div>
       <div class="lang-grid">
         <button class="lang-btn" data-lang="ar">🇸🇦 العربية</button>
         <button class="lang-btn" data-lang="he">🇮🇱 עברית</button>
         <button class="lang-btn" data-lang="en">🇺🇸 English</button>
         <button class="lang-btn" data-lang="ru">🇷🇺 Русский</button>
       </div>
-      <div class="lang-caption" data-i18n="lang_caption">سيتم فتح الموقع باللغة التي اخترتها.</div>
+      <div class="lang-cap" data-i18n="lang_caption">سيتم فتح الموقع باللغة التي اخترتها.</div>
     </div>
   </div>
 
-  <header class="container">
-    <div class="brand" data-i18n="brand">KARLO Scripts</div>
-    <nav>
-      <a href="#about" data-i18n="nav_about">من أنا</a>
-      <a href="#work" data-i18n="nav_work">شغلي</a>
-      <a href="#contact" data-i18n="nav_contact">تواصل</a>
-    </nav>
+  <header>
+    <div class="wrap nav">
+      <div class="brand" data-i18n="brand">KARLO Scripts</div>
+      <nav>
+        <a href="#about" data-i18n="nav_about">من أنا</a>
+        <a href="#work" data-i18n="nav_work">شغلي</a>
+        <a href="#contact" data-i18n="nav_contact">تواصل</a>
+      </nav>
+    </div>
   </header>
 
-  <section id="about">
-    <div class="container hero card">
-      <div class="hero-text">
-        <h2 data-i18n="hero_title">مرحبًا، أنا محمود أبو قاعود 👋</h2>
-        <p data-i18n="hero_desc">مطور سكربتات ومواقع إلكترونية. أبني حلولًا ذكية للمطاعم والشركات: من إنشاء QR يفتح المنيو مباشرة إلى مواقع حديثة سريعة وموثوقة.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#work" data-i18n="btn_view_work">شاهد أعمالي</a>
-          <a class="btn btn-primary" href="#contact" data-i18n="btn_contact">تواصل معي</a>
+  <main class="wrap">
+    <!-- HERO -->
+    <section id="about">
+      <div class="hero">
+        <div>
+          <h1 data-i18n="hero_head">مرحبًا، أنا محمود أبو قاعود 👋</h1>
+          <p data-i18n="hero_desc">مطور سكربتات ومواقع إلكترونية. أبني حلولًا ذكية للمطاعم والشركات: من إنشاء QR يفتح المنيو مباشرة إلى مواقع حديثة سريعة وموثوقة.</p>
+          <div class="cta">
+            <a class="btn" href="#work" data-i18n="btn_view_work">شاهد أعمالي</a>
+            <a class="btn" href="#contact" data-i18n="btn_contact">تواصل معي</a>
+          </div>
         </div>
       </div>
-      <div class="hero-extra" style="display:none; text-align:center">
-        <div style="font-size:64px; color:var(--accent)">★</div>
-        <div style="color:var(--muted)">Responsive · Animated · Multilingual</div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="work">
-    <div class="container">
+    <!-- WORK -->
+    <section id="work">
       <h2 class="section-title" data-i18n="work_title">بعض أعمالي</h2>
-      <div class="work-grid">
+      <div class="grid">
         <article class="card">
           <div class="icon">🍽️</div>
           <h3 data-i18n="proj1_title">نظام منيو QR للمطاعم</h3>
@@ -138,184 +145,99 @@
           <a data-soon="true" data-i18n="proj3_action">تجربة المشروع</a>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="contact">
-    <div class="container card" style="padding:16px">
+    <!-- CONTACT -->
+    <section id="contact">
       <h2 class="section-title" data-i18n="contact_title">تواصل معي</h2>
       <div class="contact">
         <p>📧 <a href="mailto:karloscripts@gmail.com">karloscripts@gmail.com</a></p>
         <p>📱 <a href="https://wa.me/972542297482" target="_blank" rel="noopener">0542297482</a></p>
         <p>🎮 <span data-i18n="discord_label">Discord</span>: <a href="https://discord.gg/rfhQ4spF33" target="_blank" rel="noopener">karlonqq</a></p>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">
-      <span data-i18n="footer_line">تم التصميم بواسطة محمود أبو قاعود — KARLO Scripts</span>
-    </div>
+    <div class="wrap"><span data-i18n="footer_line">تم التصميم بواسطة محمود أبو قاعود — KARLO Scripts</span></div>
   </footer>
 
-  <!-- Popup -->
-  <div class="popup-overlay" id="soonPopup">
+  <!-- Coming Soon Modal -->
+  <div class="overlay" id="soon">
     <div class="popup">
       <h3 data-i18n="popup_title">⚙️ قريبًا</h3>
       <p data-i18n="popup_desc">هذا المشروع قيد التطوير، ترقّب الإطلاق قريبًا!</p>
-      <button onclick="hideSoon()" data-i18n="popup_close">إغلاق</button>
+      <button class="btn" onclick="hideSoon()" data-i18n="popup_close">إغلاق</button>
     </div>
   </div>
 
-  <script>
-    // --- Translations
-    const T = {
-      ar: {
-        dir: "rtl",
-        brand: "KARLO Scripts",
-        lang_title: "اختر لغتك",
-        lang_caption: "سيتم فتح الموقع باللغة التي اخترتها.",
-        nav_about: "من أنا",
-        nav_work: "شغلي",
-        nav_contact: "تواصل",
-        hero_title: "مرحبًا، أنا محمود أبو قاعود 👋",
-        hero_desc: "مطور سكربتات ومواقع إلكترونية. أبني حلولًا ذكية للمطاعم والشركات: من إنشاء QR يفتح المنيو مباشرة إلى مواقع حديثة سريعة وموثوقة.",
-        btn_view_work: "شاهد أعمالي",
-        btn_contact: "تواصل معي",
-        work_title: "بعض أعمالي",
-        proj1_title: "نظام منيو QR للمطاعم",
-        proj1_desc: "نظام حديث يتيح لزوار المطعم تصفح المنيو بسهولة عبر كود QR.",
-        proj1_link: "زيارة المشروع",
-        proj2_title: "موقع شركة تقنية",
-        proj2_desc: "لم أبدأ بعد — قيد التطوير.",
-        proj2_action: "زيارة الموقع",
-        proj3_title: "لوحة تحكم ذكية",
-        proj3_desc: "لم أبدأ بعد — قيد التطوير.",
-        proj3_action: "تجربة المشروع",
-        contact_title: "تواصل معي",
-        discord_label: "Discord",
-        footer_line: "تم التصميم بواسطة محمود أبو قاعود — KARLO Scripts",
-        popup_title: "⚙️ قريبًا",
-        popup_desc: "هذا المشروع قيد التطوير، ترقّب الإطلاق قريبًا!",
-        popup_close: "إغلاق"
-      },
-      he: {
-        dir: "rtl",
-        brand: "KARLO Scripts",
-        lang_title: "בחר שפה",
-        lang_caption: "האתר ייטען בשפה שבחרת.",
-        nav_about: "מי אני",
-        nav_work: "העבודות שלי",
-        nav_contact: "צור קשר",
-        hero_title: "שלום, אני מחמוד אבו קעאוד 👋",
-        hero_desc: "מפתח סקריפטים ואתרי אינטרנט. בונה פתרונות חכמים למסעדות ולחברות: מ-QR שפותח את התפריט מיד ועד אתרים מודרניים ומהירים.",
-        btn_view_work: "צפה בעבודות",
-        btn_contact: "צור קשר",
-        work_title: "חלק מהעבודות שלי",
-        proj1_title: "מערכת תפריט QR למסעדות",
-        proj1_desc: "מערכת מודרנית שמאפשרת לסועדים לצפות בתפריט בקלות דרך קוד QR.",
-        proj1_link: "צפה בפרויקט",
-        proj2_title: "אתר לחברת טכנולוגיה",
-        proj2_desc: "טרם התחלתי — בפיתוח.",
-        proj2_action: "בקר באתר",
-        proj3_title: "לוח ניהול חכם",
-        proj3_desc: "טרם התחלתי — בפיתוח.",
-        proj3_action: "נסה את המערכת",
-        contact_title: "צור קשר",
-        discord_label: "דיסקורד",
-        footer_line: "עוצב על ידי מחמוד אבו קעאוד — KARLO Scripts",
-        popup_title: "⚙️ בקרוב",
-        popup_desc: "הפרויקט בפיתוח. הישארו מעודכנים!",
-        popup_close: "סגור"
-      },
-      en: {
-        dir: "ltr",
-        brand: "KARLO Scripts",
-        lang_title: "Choose your language",
-        lang_caption: "The site will load in your selected language.",
-        nav_about: "About",
-        nav_work: "Work",
-        nav_contact: "Contact",
-        hero_title: "Hi, I'm Mahmoud Abu Qaoud 👋",
-        hero_desc: "Scripts and web developer. I build smart solutions for restaurants and companies: from QR menus that open instantly to modern, fast, reliable websites.",
-        btn_view_work: "View Work",
-        btn_contact: "Contact Me",
-        work_title: "Selected Work",
-        proj1_title: "QR Menu System for Restaurants",
-        proj1_desc: "A modern system that lets diners view the menu easily via QR code.",
-        proj1_link: "View Project",
-        proj2_title: "Tech Company Website",
-        proj2_desc: "Not started yet — In development.",
-        proj2_action: "Visit Site",
-        proj3_title: "Smart Admin Dashboard",
-        proj3_desc: "Not started yet — In development.",
-        proj3_action: "Try Demo",
-        contact_title: "Contact Me",
-        discord_label: "Discord",
-        footer_line: "Designed by Mahmoud Abu Qaoud — KARLO Scripts",
-        popup_title: "⚙️ Coming Soon",
-        popup_desc: "This project is under development. Stay tuned!",
-        popup_close: "Close"
-      },
-      ru: {
-        dir: "ltr",
-        brand: "KARLO Scripts",
-        lang_title: "Выберите язык",
-        lang_caption: "Сайт откроется на выбранном языке.",
-        nav_about: "Кто я",
-        nav_work: "Мои работы",
-        nav_contact: "Связаться",
-        hero_title: "Привет, я Махмуд Абу Кауд 👋",
-        hero_desc: "Разработчик скриптов и сайтов. Делаю умные решения для ресторанов и компаний: от QR‑меню до современных быстрых надёжных сайтов.",
-        btn_view_work: "Смотреть работы",
-        btn_contact: "Связаться со мной",
-        work_title: "Мои работы",
-        proj1_title: "QR‑меню для ресторанов",
-        proj1_desc: "Современная система: посетители смотрят меню по QR‑коду.",
-        proj1_link: "Открыть проект",
-        proj2_title: "Сайт технологической компании",
-        proj2_desc: "Ещё не начал — В разработке.",
-        proj2_action: "Перейти на сайт",
-        proj3_title: "Умная панель управления",
-        proj3_desc: "Ещё не начал — В разработке.",
-        proj3_action: "Попробовать демо",
-        contact_title: "Связаться со мной",
-        discord_label: "Discord",
-        footer_line: "Дизайн: Махмуд Абу Кауд — KARLO Scripts",
-        popup_title: "⚙️ Скоро",
-        popup_desc: "Этот проект в разработке. Следите за новостями!",
-        popup_close: "Закрыть"
-      }
-    };
+<script>
+  // Translations
+  const T = {
+    ar:{dir:"rtl",brand:"KARLO Scripts",lang_title:"🌐 اختر لغتك",lang_caption:"سيتم فتح الموقع باللغة التي اخترتها.",
+        nav_about:"من أنا",nav_work:"شغلي",nav_contact:"تواصل",
+        hero_head:"مرحبًا، أنا محمود أبو قاعود 👋",hero_desc:"مطور سكربتات ومواقع إلكترونية. أبني حلولًا ذكية للمطاعم والشركات: من إنشاء QR يفتح المنيو مباشرة إلى مواقع حديثة سريعة وموثوقة.",
+        btn_view_work:"شاهد أعمالي",btn_contact:"تواصل معي",
+        work_title:"بعض أعمالي",proj1_title:"نظام منيو QR للمطاعم",proj1_desc:"نظام حديث يتيح لزوار المطعم تصفح المنيو بسهولة عبر كود QR.",proj1_link:"زيارة المشروع",
+        proj2_title:"موقع شركة تقنية",proj2_desc:"لم أبدأ بعد — قيد التطوير.",proj2_action:"زيارة الموقع",
+        proj3_title:"لوحة تحكم ذكية",proj3_desc:"لم أبدأ بعد — قيد التطوير.",proj3_action:"تجربة المشروع",
+        contact_title:"تواصل معي",discord_label:"Discord",
+        footer_line:"تم التصميم بواسطة محمود أبو قاعود — KARLO Scripts",
+        popup_title:"⚙️ قريبًا",popup_desc:"هذا المشروع قيد التطوير، ترقّب الإطلاق قريبًا!",popup_close:"إغلاق"},
+    he:{dir:"rtl",brand:"KARLO Scripts",lang_title:"🌐 בחר שפה",lang_caption:"האתר ייטען בשפה שבחרת.",
+        nav_about:"מי אני",nav_work:"העבודות שלי",nav_contact:"צור קשר",
+        hero_head:"שלום, אני מחמוד אבו קעאוד 👋",hero_desc:"מפתח סקריפטים ואתרים. פתרונות חכמים למסעדות וחברות: QR לפתיחת התפריט מיידית ועד אתרים מודרניים ומהירים.",
+        btn_view_work:"צפה בעבודות",btn_contact:"צור קשר",
+        work_title:"חלק מהעבודות שלי",proj1_title:"מערכת תפריט QR למסעדות",proj1_desc:"מערכת מודרנית לצפייה נוחה בתפריט דרך קוד QR.",proj1_link:"צפה בפרויקט",
+        proj2_title:"אתר לחברת טכנולוגיה",proj2_desc:"טרם התחלתי — בפיתוח.",proj2_action:"בקר באתר",
+        proj3_title:"לוח ניהול חכם",proj3_desc:"טרם התחלתי — בפיתוח.",proj3_action:"נסה את המערכת",
+        contact_title:"צור קשר",discord_label:"דיסקורד",
+        footer_line:"עוצב על ידי מחמוד אבו קעאוד — KARLO Scripts",
+        popup_title:"⚙️ בקרוב",popup_desc:"הפרויקט בפיתוח. הישארו מעודכנים!",popup_close:"סגור"},
+    en:{dir:"ltr",brand:"KARLO Scripts",lang_title:"🌐 Choose your language",lang_caption:"The site will load in your selected language.",
+        nav_about:"About",nav_work:"Work",nav_contact:"Contact",
+        hero_head:"Hi, I'm Mahmoud Abu Qaoud 👋",hero_desc:"Scripts and web developer. I build smart solutions for restaurants and companies: from QR menus that open instantly to modern, fast, reliable websites.",
+        btn_view_work:"View Work",btn_contact:"Contact Me",
+        work_title:"Selected Work",proj1_title:"QR Menu System for Restaurants",proj1_desc:"A modern system that lets diners view the menu easily via QR code.",proj1_link:"View Project",
+        proj2_title:"Tech Company Website",proj2_desc:"Not started yet — In development.",proj2_action:"Visit Site",
+        proj3_title:"Smart Admin Dashboard",proj3_desc:"Not started yet — In development.",proj3_action:"Try Demo",
+        contact_title:"Contact Me",discord_label:"Discord",
+        footer_line:"Designed by Mahmoud Abu Qaoud — KARLO Scripts",
+        popup_title:"⚙️ Coming Soon",popup_desc:"This project is under development. Stay tuned!",popup_close:"Close"},
+    ru:{dir:"ltr",brand:"KARLO Scripts",lang_title:"🌐 Выберите язык",lang_caption:"Сайт откроется на выбранном языке.",
+        nav_about:"Кто я",nav_work:"Мои работы",nav_contact:"Связаться",
+        hero_head:"Привет, я Махмуд Абу Кауд 👋",hero_desc:"Разработчик скриптов и сайтов. Делаю умные решения для ресторанов и компаний: от QR‑меню до современных быстрых надёжных сайтов.",
+        btn_view_work:"Смотреть работы",btn_contact:"Связаться со мной",
+        work_title:"Мои работы",proj1_title:"QR‑меню для ресторанов",proj1_desc:"Современная система: посетители смотрят меню по QR‑коду.",proj1_link:"Открыть проект",
+        proj2_title:"Сайт технологической компании",proj2_desc:"Ещё не начал — В разработке.",proj2_action:"Перейти на сайт",
+        proj3_title:"Умная панель управления",proj3_desc:"Ещё не начал — В разработке.",proj3_action:"Попробовать демо",
+        contact_title:"Связаться со мной",discord_label:"Discord",
+        footer_line:"Дизайн: Махмуд Абу Кауд — KARLO Scripts",
+        popup_title:"⚙️ Скоро",popup_desc:"Этот проект в разработке. Следите за новостями!",popup_close:"Закрыть"}
+  };
 
-    function applyLang(lang){
-      const dict = T[lang] || T.ar;
-      // direction
-      document.documentElement.setAttribute("dir", dict.dir);
-      document.documentElement.setAttribute("lang", lang);
-      // fill texts
-      document.querySelectorAll("[data-i18n]").forEach(el=>{
-        const key = el.getAttribute("data-i18n");
-        if(dict[key]) el.textContent = dict[key];
-      });
-      // close language gate
-      document.getElementById("langGate").style.display = "none";
-    }
-
-    // Language buttons (always show on every visit)
-    document.querySelectorAll(".lang-btn").forEach(btn=>{
-      btn.addEventListener("click", ()=>{
-        applyLang(btn.dataset.lang);
-      });
+  // Apply language
+  function applyLang(lang){
+    const d=T[lang]||T.ar;
+    document.documentElement.setAttribute("lang", lang);
+    document.documentElement.setAttribute("dir", d.dir);
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+      const key=el.getAttribute("data-i18n");
+      if(d[key]) el.textContent=d[key];
     });
+    document.getElementById("langGate").style.display="none";
+  }
 
-    // Coming soon popup
-    function showSoon(){ document.getElementById("soonPopup").style.display = "grid"; }
-    function hideSoon(){ document.getElementById("soonPopup").style.display = "none"; }
-    window.hideSoon = hideSoon;
-    document.querySelectorAll("[data-soon='true']").forEach(a=>{
-      a.addEventListener("click", showSoon);
-    });
-  </script>
+  // Bind language buttons (always show each visit)
+  document.querySelectorAll(".lang-btn").forEach(b=>{
+    b.addEventListener("click", ()=>applyLang(b.dataset.lang));
+  });
+
+  // Coming soon
+  function showSoon(){document.getElementById("soon").style.display="grid";}
+  function hideSoon(){document.getElementById("soon").style.display="none";}
+  window.hideSoon=hideSoon;
+  document.querySelectorAll("[data-soon='true']").forEach(a=>a.addEventListener("click", showSoon));
+</script>
 </body>
 </html>
